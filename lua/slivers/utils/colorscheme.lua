@@ -88,7 +88,7 @@ function M.get_installed_colorschemes()
   end
 
   for i, color in ipairs(colors) do
-    if color == vim.g.colors_name then
+    if color == vim.g.colorscheme then
       table.remove(colors, i)
       table.insert(colors, 1, color)
       break

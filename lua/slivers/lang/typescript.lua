@@ -10,15 +10,16 @@ M.highlighters = {
 
 M.formatters = {
   'prettierd',
+  'prettier',
 }
 
 M.formatters_by_ft = {
-  javascript = { 'prettierd' },
-  javascriptreact = { 'prettierd' },
-  typescript = { 'prettierd' },
-  typescriptreact = { 'prettierd' },
-  vue = { 'prettierd' },
-  css = { 'prettierd' },
+  javascript = { 'prettier', 'prettierd', stop_after_first = true },
+  javascriptreact = { 'prettier', 'prettierd', stop_after_first = true },
+  typescript = { 'prettier', 'prettierd', stop_after_first = true },
+  typescriptreact = { 'prettier', 'prettierd', stop_after_first = true },
+  vue = { 'prettier', 'prettierd', stop_after_first = true },
+  css = { 'prettier', 'prettierd', stop_after_first = true },
 }
 
 M.debuggers = {

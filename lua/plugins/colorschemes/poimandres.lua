@@ -3,7 +3,7 @@ return {
   'olivercederborg/poimandres.nvim',
   enabled = true,
   priority = 1000,
-  lazy = Slivers.colorscheme.get_config(ColorSliver.colorschemes, vim.g.colors_name).name ~= 'poimandres',
+  lazy = Slivers.colorscheme.get_config(ColorSliver.colorschemes, vim.g.colorscheme).name ~= 'poimandres',
   opts = function()
     local p = require 'poimandres.palette'
 

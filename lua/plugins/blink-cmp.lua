@@ -41,6 +41,12 @@ return {
           auto_insert = false,
         },
       },
+      accept = {
+        auto_brackets = {
+          -- HACK: See https://cmp.saghen.dev/configuration/completion.html#auto-brackets
+          enabled = false,
+        },
+      },
     },
     sources = {
       default = {

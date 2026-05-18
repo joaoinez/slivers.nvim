@@ -3,7 +3,7 @@ return {
   'Shatur/neovim-ayu',
   enabled = true,
   priority = 1000,
-  lazy = Slivers.colorscheme.get_config(ColorSliver.colorschemes, vim.g.colors_name).name ~= 'ayu',
+  lazy = Slivers.colorscheme.get_config(ColorSliver.colorschemes, vim.g.colorscheme).name ~= 'ayu',
   config = function()
     require('ayu').setup {
       mirage = false, -- Set to `true` to use `mirage` variant instead of `dark` for dark background.

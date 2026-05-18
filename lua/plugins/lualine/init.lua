@@ -36,6 +36,7 @@ return {
     -- Lualine components
     local lsp_clients = require 'plugins.lualine.components.lsp-clients'
     local treesitter = require 'plugins.lualine.components.treesitter'
+    local git_sync_icons = require 'plugins.lualine.components.git-sync'
 
     -- Set global lualine
     vim.o.laststatus = vim.g.lualine_laststatus
@@ -51,9 +52,14 @@ return {
       if theme.command and theme.command.c then theme.command.c.bg = 'none' end
     end
 
+    local themes = {
+      techbase = 'techbase',
+    }
+
     local opts = {
       options = {
-        theme = theme,
+        -- theme = themes[Slivers.colorscheme.get_config(ColorSliver.colorschemes, vim.g.colorscheme).name] or theme,
+        -- theme = theme,
         globalstatus = vim.o.laststatus == 3,
         section_separators = IconSliver.lualine.section_separators(),
         component_separators = IconSliver.lualine.component_separators(),
@@ -76,7 +82,7 @@ return {
             ---@param str string
             fmt = function(str)
               local max_len = 15
-              return str:sub(1, max_len) .. (str:len() > max_len and '...' or '')
+              return str:sub(1, max_len) .. (str:len() > max_len and '...' or '') .. ' ' .. git_sync_icons()
             end,
           },
           {

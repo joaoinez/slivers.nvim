@@ -58,8 +58,6 @@ if not vim.g.vscode then
   }
   vim.o.foldcolumn = '1' -- Show fold column.
   vim.o.foldenable = true -- Enable folds.
-  vim.o.foldexpr = 'v:lua.vim.treesitter.foldexpr()' -- Folding based on treesitter.
-  vim.o.foldmethod = 'expr' -- Set fold method to expression.
   vim.o.foldtext = '' -- Remove fold text.
   vim.o.foldlevel = 99 -- Set fold level to highest value.
   vim.o.foldlevelstart = 99 -- Start with all code unfolded.

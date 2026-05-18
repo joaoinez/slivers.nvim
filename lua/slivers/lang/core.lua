@@ -5,7 +5,6 @@ M.highlighters = vim.tbl_deep_extend('force', {
   'diff',
   'html',
   'http',
-  'norg',
   'printf',
   'query',
   'regex',

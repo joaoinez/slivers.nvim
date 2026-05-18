@@ -26,7 +26,9 @@ M.colorschemes = {
 }
 
 function M.apply()
-  local colorscheme = Slivers.colorscheme.get_config(M.colorschemes, vim.g.colors_name)
+  local colorscheme = Slivers.colorscheme.get_config(M.colorschemes, vim.g.colorscheme)
+
+  if not colorscheme then return end
 
   -- [[ Set Highlight Groups ]]
   Slivers.colorscheme.set_hl_groups(colorscheme.hl_groups)

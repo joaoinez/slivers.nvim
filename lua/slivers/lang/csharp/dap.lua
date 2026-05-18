@@ -28,6 +28,8 @@ M.dap_filetypes = { 'cs' }
 
 ---@param dap table
 function M.dap_configurations(dap)
+  if vim.bo.filetype ~= 'cs' then return end
+
   --- Finds the .csproj file in the project root
   ---@return string|nil csproj_path Path to the .csproj file
   ---@return string|nil project_name Name of the project (without .csproj extension)

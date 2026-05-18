@@ -4,7 +4,7 @@ return {
   dependencies = {
     'copilotlsp-nvim/copilot-lsp',
   },
-  enabled = true,
+  enabled = false,
   cond = not vim.g.vscode,
   cmd = 'Copilot',
   event = 'InsertEnter',

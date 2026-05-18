@@ -75,6 +75,12 @@ M.diagnostics = {
 }
 
 M.git = {
+  sync = {
+    ahead = '',
+    behind = '',
+    both = '',
+    synced = '',
+  },
   signs = {
     add = { text = '▎' },
     change = { text = '▎' },

@@ -11,6 +11,7 @@ return {
     -- 'nvim-neotest/neotest-plenary',
     -- 'nvim-neotest/neotest-jest',
     'joaoinez/neotest-bun',
+    'nvim-neotest/neotest-python',
   },
   keys = {
     { '<leader>n', '', desc = '+test' },
@@ -44,6 +45,7 @@ return {
           isTestFile = require('neotest-jest.jest-util').defaultIsTestFile,
         }, ]]
         require 'neotest-bun',
+        require 'neotest-python',
       },
       output = { open_on_run = true },
       quickfix = {

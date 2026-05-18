@@ -8,12 +8,12 @@ return {
   cmd = { 'Trouble' },
   keys = {
     {
-      '<leader>qX',
+      '<leader>qx',
       '<cmd>Trouble diagnostics toggle filter.buf=0<cr>',
       desc = 'Diagnostics',
     },
     {
-      '<leader>qx',
+      '<leader>qX',
       '<cmd>Trouble diagnostics toggle<cr>',
       desc = 'Diagnostics (workspace)',
     },

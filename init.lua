@@ -27,6 +27,9 @@ vim.filetype.add {
     cshtml = 'razor',
     ['code-snippets'] = 'jsonc',
   },
+  filename = {
+    Brewfile = 'ruby',
+  },
 }
 
 -- [[ Set Globals ]]
@@ -119,5 +122,7 @@ vim.api.nvim_create_autocmd('BufReadPost', {
   end,
 })
 --]]
+
+vim.cmd [[amenu PopUp.Exit\ (q) :q<CR>]]
 
 -- vim: ts=2 sts=2 sw=2 et

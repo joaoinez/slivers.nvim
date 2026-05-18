@@ -153,6 +153,9 @@ map(
 -- Tailkits
 map('n', '<leader>ouT', function() Slivers.misc.open_url 'https://tailkits.com/components' end, { desc = 'Tailkits' })
 
+-- React Bits
+map('n', '<leader>oub', function() Slivers.misc.open_url 'https://reactbits.dev/' end, { desc = 'Tailkits' })
+
 -- [[ Web Links ]]
 -- https://joaoinez.me
 map('n', '<leader>oj', function() Slivers.misc.open_url 'https://joaoinez.me' end, { desc = 'joaoinez.me' })

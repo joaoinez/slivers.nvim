@@ -1,8 +1,6 @@
 ---@type LazySpec
 return {
   'nvim-treesitter/nvim-treesitter',
-  -- HACK: We should use the main branch, but I can't make it work with razor
-  branch = 'master',
   enabled = true,
   dependencies = {
     'nvim-treesitter/nvim-treesitter-textobjects',
@@ -28,52 +26,36 @@ return {
     },
   },
   build = ':TSUpdate',
-  main = 'nvim-treesitter.configs',
-  lazy = vim.fn.argc(-1) == 0, -- load treesitter early when opening a file from the cmdline
-  event = { 'BufReadPost', 'BufNewFile', 'BufWritePost', 'VeryLazy' },
+  lazy = false,
   cmd = {
-    'TSBufDisable',
-    'TSBufEnable',
-    'TSBufToggle',
-    'TSDisable',
-    'TSEnable',
-    'TSToggle',
     'TSInstall',
-    'TSInstallInfo',
-    'TSInstallSync',
-    'TSModuleInfo',
+    'TSInstallFromGrammar',
     'TSUninstall',
     'TSUpdate',
-    'TSUpdateSync',
+    'TSLog',
   },
-  opts = {
-    ensure_installed = LangSliver.get_highlighters(),
-    auto_install = false,
-    highlight = {
-      enable = true,
-      disable = function(_, bufnr) return vim.b[bufnr].large_buf end,
-      additional_vim_regex_highlighting = { 'ruby' },
-    },
-    matchup = {
-      enable = true,
-      enable_quotes = true,
-      disable = function(_, bufnr) return vim.b[bufnr].large_buf end,
-    },
-    indent = {
-      enable = true,
-      disable = { 'ruby' },
-    },
-    incremental_selection = {
-      enable = true,
-      keymaps = {
-        init_selection = 'gnn', -- in normal mode, start incremental selection
-        node_incremental = 'grn', -- in visual mode, increment to the upper named parent
-        scope_incremental = 'grc', -- in visual mode, increment to the upper scope
-        node_decremental = 'grm', -- in visual mode, decrement to the previous named node
-      },
-    },
-  },
-  init = function()
+  config = function()
+    require('nvim-treesitter').install(LangSliver.get_highlighters())
+
+    vim.api.nvim_create_autocmd('FileType', {
+      callback = function(ev)
+        local bufnr = ev.buf
+        if vim.b[bufnr].large_buf then return end
+
+        local ft = vim.bo[bufnr].filetype
+        local lang = vim.treesitter.language.get_lang(ft)
+        if not lang then return end
+
+        local ok = vim.treesitter.language.add(lang)
+        if not ok then return end
+
+        vim.treesitter.start(bufnr)
+        vim.bo[bufnr].indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
+        vim.wo[0][0].foldexpr = 'v:lua.vim.treesitter.foldexpr()'
+        vim.wo[0][0].foldmethod = 'expr'
+      end,
+    })
+
     -- HACK: This is needed for `nvim-html-css` to work with razor files.
     -- I'm not sure if this breaks anything else.
     vim.treesitter.language.register('html', 'razor')
