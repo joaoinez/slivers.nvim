@@ -5,6 +5,7 @@ local M = {}
 
 return setmetatable(M, {
   __call = function()
+    if vim.g.minimal then return '' end
     local n_hunks = #(require('gitsigns').get_hunks(0) or {})
 
     local component = ''
