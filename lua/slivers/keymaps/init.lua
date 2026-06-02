@@ -8,6 +8,8 @@ vim.keymap.set('n', '^', '0', { desc = 'Go to the beginning of the line (aliases
 vim.keymap.set('v', '0', '^', { desc = 'Go to the fist character of the line (aliases 0 to ^)' })
 vim.keymap.set('v', '^', '0', { desc = 'Go to the beginning of the line (aliases ^ to 0)' })
 
+vim.keymap.set('n', '<C-a>', function() vim.cmd 'normal! gg0vG$' end, { desc = 'Visually select all' })
+
 -- Copy entire file
 vim.keymap.set('n', '<leader>y', 'gg0yG<c-o>', { desc = 'Yank File' })
 
@@ -78,6 +80,12 @@ vim.keymap.set('x', 'X', '"_X', { desc = 'Delete all characters in line' })
 vim.keymap.set('x', 'p', 'P', { desc = "Paste content you've previourly yanked" })
 vim.keymap.set('x', 'P', 'p', { desc = 'Yank what you are going to override, then paste' })
 vim.keymap.set('n', '<leader>cr', function() vim.lsp.buf.rename() end)
+
+-- Improved tabulation
+vim.keymap.set('x', '<S-Tab>', '<gv', { desc = 'unindent line' })
+vim.keymap.set('x', '<Tab>', '>gv', { desc = 'indent line' })
+vim.keymap.set('x', '<', '<gv', { desc = 'unindent line' })
+vim.keymap.set('x', '>', '>gv', { desc = 'indent line' })
 
 if not vim.g.vscode then
   vim.keymap.set('n', '<Esc>', '<cmd>nohlsearch<CR>')

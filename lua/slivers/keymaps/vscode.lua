@@ -13,6 +13,7 @@ vim.keymap.set({ 'n', 'x' }, '<leader>/', function() vscode.action 'editor.actio
 vim.keymap.set('n', '<leader>|', function() vscode.action 'workbench.action.splitEditorRight' end, { desc = 'Split Window Vertically' })
 vim.keymap.set('n', '<leader>\\', function() vscode.action 'workbench.action.splitEditorDown' end, { desc = 'Split Window Horizontally' })
 
+vim.keymap.set('n', '<leader>wo', function() vscode.action 'workbench.action.closeEditorsInOtherGroups' end, { desc = 'Close Other Splits' })
 vim.keymap.set('n', '<leader>wq', function() vscode.action 'workbench.action.closeActiveEditor' end, { desc = 'Close Buffer' })
 
 vim.keymap.set('n', ']c', function() vscode.action 'workbench.action.editor.nextChange' end, { desc = 'Next git change' })
