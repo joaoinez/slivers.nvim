@@ -3,6 +3,12 @@ vim.keymap.set('n', '<down>', '<nop>')
 vim.keymap.set('n', '<up>', '<nop>')
 vim.keymap.set('n', '<right>', '<nop>')
 
+-- Better up/down
+vim.keymap.set('n', 'j', "v:count == 0 ? 'gj' : 'j'", { expr = true, desc = 'Move cursor down' })
+vim.keymap.set('x', 'j', "v:count == 0 ? 'gj' : 'j'", { expr = true, desc = 'Move cursor down' })
+vim.keymap.set('n', 'k', "v:count == 0 ? 'gk' : 'k'", { expr = true, desc = 'Move cursor up' })
+vim.keymap.set('x', 'k', "v:count == 0 ? 'gk' : 'k'", { expr = true, desc = 'Move cursor up' })
+
 vim.keymap.set('n', '0', '^', { desc = 'Go to the fist character of the line (aliases 0 to ^)' })
 vim.keymap.set('n', '^', '0', { desc = 'Go to the beginning of the line (aliases ^ to 0)' })
 vim.keymap.set('v', '0', '^', { desc = 'Go to the fist character of the line (aliases 0 to ^)' })
