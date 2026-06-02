@@ -48,5 +48,4 @@ vim.keymap.set('n', '<leader>gs', function()
   end)
 end, { desc = 'Git Status - Changed Files' })
 
-vim.keymap.set('n', '<leader>aa', function() vscode.action 'opencode.openTerminal' end)
-vim.keymap.set('n', '<leader>af', function() vscode.action 'opencode.addFilepathToTerminal' end)
+vim.keymap.set('n', '<leader>aa', function() vscode.action 'workbench.action.chat.toggle' end, { desc = 'Toggle Chat Sidebar' })

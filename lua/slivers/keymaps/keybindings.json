@@ -120,4 +120,14 @@
     "args": "<C-d>",
     "when": "editorTextFocus && neovim.init && neovim.mode != 'insert'"
   },
+  {
+    "key": "ctrl+h",
+    "command": "workbench.action.navigateLeft",
+    "when": "chatInputFocus"
+  },
+  {
+    "key": "ctrl+l",
+    "command": "workbench.action.navigateRight",
+    "when": "chatInputFocus"
+  },
 ]
