@@ -111,6 +111,55 @@ if not vim.g.vscode then
   vim.keymap.set('n', '<C-l>', '<C-w><C-l>', { desc = 'Move focus to the right window' })
   vim.keymap.set('n', '<C-j>', '<C-w><C-j>', { desc = 'Move focus to the lower window' })
   vim.keymap.set('n', '<C-k>', '<C-w><C-k>', { desc = 'Move focus to the upper window' })
+
+  -- Splits
+  vim.keymap.set('n', '<leader>|', function()
+    vim.cmd 'vsplit'
+
+    -- TODO: Reuse this function
+    Snacks.picker.files {
+      hidden = true,
+      matcher = {
+        frecency = true,
+      },
+      win = {
+        preview = {
+          footer = '┤ <a-h> hidden │ <a-i> ignored │ <a-s> flash ├ ',
+          footer_pos = 'right',
+        },
+      },
+    }
+  end, { desc = 'Vertical Split' })
+  vim.keymap.set('n', '<leader>\\', function()
+    vim.cmd 'split'
+
+    -- TODO: Reuse this function
+    Snacks.picker.files {
+      hidden = true,
+      matcher = {
+        frecency = true,
+      },
+      win = {
+        preview = {
+          footer = '┤ <a-h> hidden │ <a-i> ignored │ <a-s> flash ├ ',
+          footer_pos = 'right',
+        },
+      },
+    }
+  end, { desc = 'Horizontal Split' })
+  vim.keymap.set('n', '<leader>ws', '<C-w>r', { desc = 'Swap Splits' })
+  vim.keymap.set('n', '<leader>w\\', '<C-w>|', { desc = 'Max Out Split Width' })
+  vim.keymap.set('n', '<leader>w|', '<C-w>_', { desc = 'Max Out Split Height' })
+  vim.keymap.set('n', '<leader>wm', function()
+    vim.cmd 'wincmd _'
+    vim.cmd 'wincmd |'
+  end, { desc = 'Maximise Split' })
+  vim.keymap.set('n', '<leader>we', '<C-w>=', { desc = 'Equal Out Splits' })
+  vim.keymap.set('n', '<leader>wo', '<C-w>o', { desc = 'Close Other Splits' })
+  vim.keymap.set('n', '<leader>wh', '<C-w>H', { desc = 'Move Split Left' })
+  vim.keymap.set('n', '<leader>wj', '<C-w>J', { desc = 'Move Split Down' })
+  vim.keymap.set('n', '<leader>wk', '<C-w>K', { desc = 'Move Split Up' })
+  vim.keymap.set('n', '<leader>wl', '<C-w>L', { desc = 'Move Split Right' })
 else
   require 'slivers.keymaps.vscode'
 end

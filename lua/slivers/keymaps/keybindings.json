@@ -119,5 +119,21 @@
     "command": "vscode-neovim.send",
     "args": "<C-d>",
     "when": "editorTextFocus && neovim.init && neovim.mode != 'insert'"
+  },
+  {
+    "key": "ctrl+v",
+    "command": "workbench.action.quickOpenOpenToSide",
+    "when": "inQuickOpen"
+  },
+  {
+    "key": "ctrl+s",
+    "command": "runCommands",
+    "args": {
+      "commands": [
+        "workbench.action.quickOpenSelect",
+        "workbench.action.splitEditorDown"
+      ]
+    },
+    "when": "inQuickOpen"
   }
 ]
