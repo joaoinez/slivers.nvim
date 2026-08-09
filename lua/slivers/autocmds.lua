@@ -8,27 +8,50 @@ if not vim.g.vscode then
   vim.api.nvim_create_autocmd('LspAttach', {
     group = vim.api.nvim_create_augroup('slivers-lsp-attach', { clear = true }),
     callback = function(event)
-      -- NOTE: Remember that Lua is a real programming language, and as such it is possible
-      -- to define small helper and utility functions so you don't have to repeat yourself.
-      --
-      -- In this case, we create a function that lets us more easily define mappings specific
-      -- for LSP related items. It sets the mode, buffer and description for us each time.
-      local map = function(keys, func, desc, mode)
-        mode = mode or 'n'
-        vim.keymap.set(mode, keys, func, { buffer = event.buf, desc = 'LSP: ' .. desc })
-      end
+      vim.keymap.set('n', 'grn', vim.lsp.buf.rename, { buffer = event.buf, desc = 'Rename' })
+      vim.keymap.set('n', '<leader>cr', vim.lsp.buf.rename, { buffer = event.buf, desc = 'Rename' })
 
-      -- Rename the variable under your cursor.
-      --  Most Language Servers support renaming across files, etc.
-      map('grn', vim.lsp.buf.rename, '[R]e[n]ame')
+      vim.keymap.set(
+        'n',
+        'gd',
+        function() Snacks.picker.lsp_definitions { layout = { preset = 'dropdown' } } end,
+        { buffer = event.buf, desc = 'Goto Definition (snacks)' }
+      )
+      vim.keymap.set('n', 'gs', function()
+        vim.cmd 'split'
 
-      -- Execute a code action, usually your cursor needs to be on top of an error
-      -- or a suggestion from your LSP for this to activate.
-      map('gra', vim.lsp.buf.code_action, '[G]oto Code [A]ction', { 'n', 'x' })
+        Snacks.picker.lsp_definitions { layout = { preset = 'dropdown' } }
+      end, { buffer = event.buf, desc = 'Goto Definition (split)' })
+      vim.keymap.set('n', 'gv', function()
+        vim.cmd 'vsplit'
 
-      -- WARN: This is not Goto Definition, this is Goto Declaration.
-      --  For example, in C this would take you to the header.
-      map('grD', vim.lsp.buf.declaration, '[G]oto [D]eclaration')
+        Snacks.picker.lsp_definitions { layout = { preset = 'dropdown' } }
+      end, { buffer = event.buf, desc = 'Goto Definition (vsplit)' })
+      vim.keymap.set(
+        'n',
+        'gr',
+        function() Snacks.picker.lsp_references { layout = { preset = 'dropdown' } } end,
+        { buffer = event.buf, desc = 'Goto References (snacks)', nowait = true }
+      )
+      vim.keymap.set(
+        'n',
+        'gI',
+        function() Snacks.picker.lsp_implementations { layout = { preset = 'dropdown' } } end,
+        { buffer = event.buf, desc = 'Goto Implementation (snacks)' }
+      )
+      vim.keymap.set(
+        'n',
+        'gt',
+        function() Snacks.picker.lsp_type_definitions { layout = { preset = 'dropdown' } } end,
+        { buffer = event.buf, desc = 'Goto Type Definition (snacks)' }
+      )
+      vim.keymap.set('n', 'grD', vim.lsp.buf.declaration, { buffer = event.buf, desc = 'Goto Declaration' })
+      vim.keymap.set('n', 'gD', vim.lsp.buf.declaration, { buffer = event.buf, desc = 'Goto Declaration' })
+      vim.keymap.set('n', 'gK', function() return vim.lsp.buf.signature_help() end, { buffer = event.buf, desc = 'Signature Help' })
+      vim.keymap.set('i', '<C-k>', function() return vim.lsp.buf.signature_help() end, { buffer = event.buf, desc = 'Signature Help' })
+      vim.keymap.set({ 'n', 'x' }, 'gra', vim.lsp.buf.code_action, { buffer = event.buf, desc = 'Code Action' })
+      vim.keymap.set({ 'n', 'x' }, '<leader>ca', vim.lsp.buf.code_action, { buffer = event.buf, desc = 'Code Action' })
+      vim.keymap.set('x', '<leader>cl', vim.lsp.codelens.run, { buffer = event.buf, desc = 'Code Lens' })
 
       -- The following two autocommands are used to highlight references of the
       -- word under your cursor when your cursor rests there for a little while.
@@ -64,7 +87,12 @@ if not vim.g.vscode then
       --
       -- This may be unwanted, since they displace some of your code
       if client and client:supports_method('textDocument/inlayHint', event.buf) then
-        map('<leader>th', function() vim.lsp.inlay_hint.enable(not vim.lsp.inlay_hint.is_enabled { bufnr = event.buf }) end, '[T]oggle Inlay [H]ints')
+        vim.keymap.set(
+          'n',
+          '<leader>th',
+          function() vim.lsp.inlay_hint.enable(not vim.lsp.inlay_hint.is_enabled { bufnr = event.buf }) end,
+          { desc = '[T]oggle Inlay [H]ints' }
+        )
       end
     end,
   })

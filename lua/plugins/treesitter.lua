@@ -6,7 +6,7 @@ return {
   lazy = false,
   build = ':TSUpdate',
   config = function()
-    require('nvim-treesitter').install(require 'lua.slivers.highlighters')
+    require('nvim-treesitter').install(require 'slivers.highlighters')
 
     vim.api.nvim_create_autocmd('FileType', {
       callback = function(ev)

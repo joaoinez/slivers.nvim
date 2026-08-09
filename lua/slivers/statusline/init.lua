@@ -22,7 +22,17 @@ return {
     local active_win = vim.fn.win_getid()
     local status_win = tonumber(vim.g.actual_curwin)
 
-    if status_win ~= active_win then return table.concat { components.file(), ' ', components.modified() } end
+    if status_win ~= active_win then
+      return table.concat {
+        components.mode(false),
+        '  ',
+        components.file(),
+        ' ',
+        components.modified(),
+        '%=',
+        components.scrollbar(),
+      }
+    end
 
     return table.concat {
       components.mode(),

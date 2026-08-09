@@ -26,6 +26,9 @@ return {
           vim.env.VIMRUNTIME,
           -- For LSP Settings Type Annotations: https://github.com/neovim/nvim-lspconfig#lsp-settings-type-annotations
           vim.api.nvim_get_runtime_file('lua/lspconfig', false)[1],
+          -- Allow LSP to resolve types from lazy.nvim plugins (e.g. LazySpec)
+          vim.fn.stdpath 'data' .. '/lazy/lazy.nvim',
+          vim.fn.stdpath 'data' .. '/lazy/snacks.nvim',
         },
         -- Or pull in all of 'runtimepath'.
         -- NOTE: this is a lot slower and will cause issues when working on

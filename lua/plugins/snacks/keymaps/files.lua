@@ -1,3 +1,5 @@
+---@diagnostic disable: missing-fields
+
 local layouts = require 'plugins.snacks.layouts'
 
 local M = {

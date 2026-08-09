@@ -39,5 +39,8 @@ if not vim.g.vscode then
   vim.o.foldtext = '' -- Remove fold text.
   vim.o.foldlevel = 99 -- Set fold level to highest value.
 
+  -- Custom status column: git/marks, diagnostics/folds, line numbers.
+  vim.opt.statuscolumn = "%{%v:lua.require'slivers.statuscolumn'.render()%}"
+
   vim.opt.statusline = "%{%v:lua.require'slivers.statusline'.render()%}"
 end

@@ -85,7 +85,6 @@ vim.keymap.set('x', 'X', '"_X', { desc = 'Delete all characters in line' })
 -- Override nvim default behavior so it doesn't auto-yank when pasting on visual mode.
 vim.keymap.set('x', 'p', 'P', { desc = "Paste content you've previourly yanked" })
 vim.keymap.set('x', 'P', 'p', { desc = 'Yank what you are going to override, then paste' })
-vim.keymap.set('n', '<leader>cr', function() vim.lsp.buf.rename() end)
 
 -- Improved tabulation
 vim.keymap.set('x', '<S-Tab>', '<gv', { desc = 'unindent line' })
@@ -99,6 +98,7 @@ if not vim.g.vscode then
   vim.keymap.set('n', '<leader>xq', vim.diagnostic.setloclist, { desc = 'Open diagnostic [Q]uickfix list' })
 
   vim.keymap.set('n', '<leader>wq', '<cmd>q<CR>', { desc = 'Quit Buffer' })
+  vim.keymap.set('n', '<leader>wa', '<cmd>qa<CR>', { desc = 'Quit All Buffers' })
   vim.keymap.set('n', '<leader>s', '<cmd>w<CR>', { desc = 'Save Buffer' })
   vim.keymap.set('n', '<leader>x', '<cmd>x<CR>', { desc = 'Save and Quit Buffer' })
   vim.keymap.set('n', '<leader>wr', '<cmd>restart<CR>', { desc = 'Restart Neovim' })

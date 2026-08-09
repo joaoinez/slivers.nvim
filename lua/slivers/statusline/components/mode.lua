@@ -3,7 +3,10 @@ local hl = require 'slivers.statusline.highlights'
 local M = {}
 
 return setmetatable(M, {
-  __call = function()
+  -- FIXME: this arg is not working
+  __call = function(include_name)
+    if include_name == nil then include_name = true end
+
     -- Note that: \19 = ^S and \22 = ^V.
     local mode_settings = {
       ['n'] = { name = 'NORMAL', hl = 'Normal' },
@@ -45,6 +48,10 @@ return setmetatable(M, {
     }
 
     local mode = mode_settings[vim.fn.mode()] or {}
+
+    if not include_name then return table.concat {
+      hl.str('StatusLineMode' .. mode.hl .. 'Inverted', '█'),
+    } end
 
     return table.concat {
       hl.str('StatusLineMode' .. mode.hl .. 'Inverted', '█ '),
