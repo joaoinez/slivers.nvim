@@ -14,12 +14,14 @@ vim.keymap.set('n', '<leader>|', function() vscode.action 'workbench.action.spli
 vim.keymap.set('n', '<leader>\\', function() vscode.action 'workbench.action.splitEditorDown' end, { desc = 'Split Window Horizontally' })
 
 vim.keymap.set('n', '<leader>wo', function() vscode.action 'workbench.action.closeEditorsInOtherGroups' end, { desc = 'Close Other Splits' })
-vim.keymap.set('n', '<leader>wq', function() vscode.action 'workbench.action.closeActiveEditor' end, { desc = 'Close Buffer' })
+vim.keymap.set('n', '<leader>wq', function() vscode.action 'workbench.action.closeEditorsInGroup' end, { desc = 'Close Buffer' })
 
 vim.keymap.set('n', ']c', function() vscode.action 'workbench.action.editor.nextChange' end, { desc = 'Next git change' })
 vim.keymap.set('n', '[c', function() vscode.action 'workbench.action.editor.previousChange' end, { desc = 'Previous git change' })
 
 vim.keymap.set('n', '<leader>gg', function() vscode.action 'workbench.view.scm' end, { desc = 'Open Git Sidebar' })
+vim.keymap.set('n', '<leader>ga', function() vscode.action 'git.stage' end, { desc = 'Stage current hunk' })
+vim.keymap.set('n', '<leader>gu', function() vscode.action 'git.unstage' end, { desc = 'Unstage current hunk' })
 
 vim.keymap.set('n', '<leader>gs', function()
   local root = vim.fn.system('git rev-parse --show-toplevel 2>/dev/null'):gsub('%s+$', '')

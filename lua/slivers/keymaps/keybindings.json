@@ -121,19 +121,13 @@
     "when": "editorTextFocus && neovim.init && neovim.mode != 'insert'"
   },
   {
-    "key": "ctrl+v",
-    "command": "workbench.action.quickOpenOpenToSide",
-    "when": "inQuickOpen"
+    "key": "a",
+    "command": "-explorer.newFile",
+    "when": "filesExplorerFocus && !inputFocus"
   },
   {
-    "key": "ctrl+s",
-    "command": "runCommands",
-    "args": {
-      "commands": [
-        "workbench.action.quickOpenSelect",
-        "workbench.action.splitEditorDown"
-      ]
-    },
-    "when": "inQuickOpen"
+    "key": "o",
+    "command": "explorer.newFile",
+    "when": "filesExplorerFocus && !inputFocus"
   }
 ]

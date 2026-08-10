@@ -92,9 +92,9 @@ vim.keymap.set('x', '<Tab>', '>gv', { desc = 'indent line' })
 vim.keymap.set('x', '<', '<gv', { desc = 'unindent line' })
 vim.keymap.set('x', '>', '>gv', { desc = 'indent line' })
 
-if not vim.g.vscode then
-  vim.keymap.set('n', '<Esc>', '<cmd>nohlsearch<CR>')
+vim.keymap.set('n', '<Esc>', '<cmd>nohlsearch<CR>')
 
+if not vim.g.vscode then
   vim.keymap.set('n', '<leader>xq', vim.diagnostic.setloclist, { desc = 'Open diagnostic [Q]uickfix list' })
 
   vim.keymap.set('n', '<leader>wq', '<cmd>q<CR>', { desc = 'Quit Buffer' })
